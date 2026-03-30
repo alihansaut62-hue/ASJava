@@ -1,0 +1,13 @@
+Start time: 2026-02-20 13:30:45
+Analyzing last 24 hours
+-------------------------------------
+Executing: wevtutil qe Application /q:"*[System[(EventID=1000) and TimeCreated[timediff(@SystemTime) <= 86400000]]]" /f:text
+Executing: wevtutil qe System /q:"*[System[(EventID=41 or EventID=6008 or EventID=7045) and TimeCreated[timediff(@SystemTime) <= 86400000]]]" /f:text
+Executing: wevtutil qe Security /q:"*[System[(EventID=1102 or EventID=4625 or EventID=4672 or EventID=4688 or EventID=4720 or EventID=4724) and TimeCreated[timediff(@SystemTime) <= 86400000]]]" /f:text
+ERROR: �������� � �������.
+ERROR: 
+ERROR: �� ������� ������� ������ �������.
+ERROR: �������� � �������.
+-------------------------------------
+Total events found: 6
+Script finished successfully.

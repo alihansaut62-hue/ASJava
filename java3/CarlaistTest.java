@@ -30,6 +30,11 @@ public class CarlaistTest {
             }
 
             @Override
+            public void add(Car car, int index) {
+
+            }
+
+            @Override
             public boolean remove(Car car) {
                 return cars.remove(car);
             }

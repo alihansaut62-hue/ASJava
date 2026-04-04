@@ -3,9 +3,6 @@ package java3;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -16,48 +13,7 @@ public class CarlaistTest {
 
     @Before
     public void setUp() {
-        carlaist = new Carlaist() {
-            private final List<Car> cars = new ArrayList<>();
-
-            @Override
-            public Car get(int index) {
-                return cars.get(index);
-            }
-
-            @Override
-            public void add(Car car) {
-                cars.add(car);
-            }
-
-            @Override
-            public void add(Car car, int index) {
-
-            }
-
-            @Override
-            public boolean remove(Car car) {
-                return cars.remove(car);
-            }
-
-            @Override
-            public boolean removeAt(int index) {
-                if (index < 0 || index >= cars.size()) {
-                    return false;
-                }
-                cars.remove(index);
-                return true;
-            }
-
-            @Override
-            public int size() {
-                return cars.size();
-            }
-
-            @Override
-            public void clear() {
-                cars.clear();
-            }
-        };
+        carlaist = new CarArrayList();
 
         for (int i = 0; i < 100; i++) {
             carlaist.add(new Car("brend" + i, i));
@@ -96,4 +52,27 @@ public class CarlaistTest {
         carlaist.clear();
         assertEquals(0, carlaist.size());
     }
+
+    @Test
+    public void inserIntoMiddle(){
+        Car car = new Car("BMW", 1);
+        carlaist.add(car, 50);
+        Car carfromlist = carlaist.get(50);
+        assertEquals("BMW", carfromlist.getBrend());
+    }
+    @Test
+    public void inserIntoFirstPosition(){
+        Car car = new Car("BMW", 1);
+        carlaist.add(car, 0);
+        Car carfromlist = carlaist.get(0);
+        assertEquals("BMW", carfromlist.getBrend());
+    }
+    @Test
+    public void inserIntolastPasition(){
+        Car car = new Car("BMW", 1);
+        carlaist.add(car, 100);
+        Car carfromlist = carlaist.get(100);
+        assertEquals("BMW", carfromlist.getBrend());
+    }
+
 }
